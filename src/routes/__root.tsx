@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { GrievanceProvider } from "../lib/grievances";
 
 function NotFoundComponent() {
   return (
@@ -81,11 +82,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "RootCause AI — Grievance Intelligence" },
+      { name: "description", content: "Find the root cause behind repeat civic and campus grievances and prevent them." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "RootCause AI — Grievance Intelligence" },
+      { property: "og:description", content: "Find the root cause behind repeat civic and campus grievances and prevent them." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -124,7 +125,28 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <GrievanceProvider>
+        <div className="min-h-screen bg-background">
+          <header className="sticky top-0 z-10 border-b border-border bg-card/90 backdrop-blur">
+            <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <Link to="/" className="flex items-center gap-2">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">RC</span>
+                <span className="leading-tight">
+                  <span className="block font-semibold text-foreground">RootCause AI</span>
+                  <span className="block text-xs text-muted-foreground">Repeat-Complaint Prevention</span>
+                </span>
+              </Link>
+              <nav className="grid grid-cols-2 gap-1 rounded-lg bg-muted p-1 text-sm font-medium">
+                <Link to="/" activeOptions={{ exact: true }} className="rounded-md px-3 py-2 text-center text-muted-foreground" activeProps={{ className: "bg-card text-primary shadow-sm" }}>Submit Grievance</Link>
+                <Link to="/admin" className="rounded-md px-3 py-2 text-center text-muted-foreground" activeProps={{ className: "bg-card text-primary shadow-sm" }}>Admin AI Intelligence</Link>
+              </nav>
+            </div>
+          </header>
+          <main className="mx-auto max-w-6xl px-4 py-6 sm:py-10">
+            <Outlet />
+          </main>
+        </div>
+      </GrievanceProvider>
     </QueryClientProvider>
   );
 }

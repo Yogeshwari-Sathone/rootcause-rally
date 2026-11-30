@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App structure
+- Grievance data and clustering live in src/lib/grievances.tsx as a React context in __root; in-memory demo state, no backend yet.
